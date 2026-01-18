@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AHT-007 Technical Communication | Ultimate Exam Analysis</title>
+    <style>
+        :root {
+            /* Professional Color Palette matching Figma Design Systems */
+            --primary: #4338ca;      /* Indigo 700 */
+            --primary-light: #6366f1; /* Indigo 500 */
+            --bg-body: #f8fafc;       /* Slate 50 */
+            --bg-card: #ffffff;
+            --text-heading: #1e293b;  /* Slate 800 */
+            --text-body: #475569;     /* Slate 600 */
+            --border: #e2e8f0;        /* Slate 200 */
+            
+            /* Badges */
+            --badge-hot-bg: #fff1f2; --badge-hot-text: #e11d48; /* Rose */
+            --badge-unit-bg: #eff6ff; --badge-unit-text: #2563eb; /* Blue */
+            --badge-marks-bg: #f0fdf4; --badge-marks-text: #16a34a; /* Green */
+            --badge-predict-bg: #fdf4ff; --badge-predict-text: #c026d3; /* Fuchsia */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Inter, system-ui, sans-serif; }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-body);
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+
+        /* --- Header Section --- */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(67, 56, 202, 0.15);
+        }
+
+        h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 8px; color: white; letter-spacing: -0.5px; }
+        .subtitle { font-size: 1rem; opacity: 0.9; font-weight: 400; max-width: 600px; margin: 0 auto; }
+
+        /* --- Navigation Pills --- */
+        .nav-container {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 16px 20px;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            overflow-x: auto;
+        }
+
+        .nav-btn {
+            padding: 8px 16px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--text-body);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover { border-color: var(--primary-light); color: var(--primary); }
+        .nav-btn.active { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 4px 12px rgba(67, 56, 202, 0.3); }
+
+        /* --- Main Content Grid --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        
+        .section-title {
+            grid-column: 1 / -1;
+            font-size: 1.5rem;
+            color: var(--text-heading);
+            margin: 40px 0 16px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-title::after {
+            content: ''; flex: 1; height: 1px; background: var(--border);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 20px;
+        }
+
+        /* --- Card Design --- */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.1);
+            border-color: #cbd5e1;
+        }
+
+        .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+        
+        .badge {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .badge-unit { background: var(--badge-unit-bg); color: var(--badge-unit-text); }
+        .badge-hot { background: var(--badge-hot-bg); color: var(--badge-hot-text); }
+        .badge-predict { background: var(--badge-predict-bg); color: var(--badge-predict-text); }
+
+        .question {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-heading);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .meta-list {
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .meta-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-body);
+        }
+        
+        .mark-pill {
+            background: var(--badge-marks-bg);
+            color: var(--badge-marks-text);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.75rem;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+            h1 { font-size: 1.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Technical Communication Analysis</h1>
+    <div class="subtitle">Comprehensive breakdown of AHT-007 (2023-2025) PYQs</div>
+</header>
+
+<div class="nav-container">
+    <button class="nav-btn active" onclick="render('all')">All Questions</button>
+    <button class="nav-btn" onclick="render('hot')">🔥 Most Repeated</button>
+    <button class="nav-btn" onclick="render('predicted')">🔮 AI Predicted</button>
+    <button class="nav-btn" onclick="render(1)">Unit 1</button>
+    <button class="nav-btn" onclick="render(2)">Unit 2</button>
+    <button class="nav-btn" onclick="render(3)">Unit 3</button>
+    <button class="nav-btn" onclick="render(4)">Unit 4</button>
+    <button class="nav-btn" onclick="render(5)">Unit 5</button>
+</div>
+
+<div class="container">
+    <div id="content" class="grid">
+        </div>
+</div>
+
+<script>
+    // Full Database constructed from uploaded files
+    const db = [
+        // === UNIT 1 ===
+        {
+            u: 1, q: "Distinguish between General Communication and Technical Communication.",
+            hist: [
+                { y: "2023-24 Even", q: "Q1(e)", m: 5 },
+                { y: "2023-24 Odd", q: "Q1(b)", m: 5 },
+                { y: "2024-25 Even", q: "Q1(a)(ii)", m: 5, note: "Gen Writing vs Tech Writing" }
+            ]
+        },
+        {
+            u: 1, q: "Define Technical Communication, its Features, and Importance.",
+            hist: [
+                { y: "2023-24 Even", q: "Q1(d)", m: 5 },
+                { y: "2023-24 Odd", q: "Q1(a), Q1(d)", m: "5+5" },
+                { y: "2024-25 Even", q: "Q1(b)", m: 10 }
+            ]
+        },
+        {
+            u: 1, q: "What are Barriers to Communication? Explain types/examples.",
+            hist: [
+                { y: "2023-24 Even", q: "Q5(b)", m: 10 },
+                { y: "2023-24 Odd", q: "Q3(b)", m: 10 },
+                { y: "2024-25 Even", q: "Q1(c)", m: 10 }
+            ]
+        },
+        {
+            u: 1, q: "Explain the Flow of Communication (Upward, Downward, Lateral) in an organization.",
+            hist: [
+                { y: "2023-24 Even", q: "Q4(b)", m: 10 },
+                { y: "2023-24 Odd", q: "Q5(c)", m: 10 }
+            ]
+        },
+        {
+            u: 1, q: "Explain the process of communication. What does the term 'communication' imply?",
+            hist: [
+                { y: "2023-24 Even", q: "Q3(b)", m: 10 },
+                { y: "2024-25 Even", q: "Q1(a)(i)", m: 5 }
+            ]
+        },
+        {
+            u: 1, q: "Role of Technical Communication in an Engineer's life.",
+            hist: [ { y: "2023-24 Even", q: "Q1(b)", m: 5 } ]
+        },
+
+        // === UNIT 2 ===
+        {
+            u: 2, q: "Technical Research Paper: Definition, Purpose, and Key Components.",
+            hist: [
+                { y: "2023-24 Even", q: "Q2(a)", m: 5 },
+                { y: "2023-24 Odd", q: "Q2(d)", m: 5 },
+                { y: "2024-25 Even", q: "Q2(a)(i)", m: 5, note: "Key Components" }
+            ]
+        },
+        {
+            u: 2, q: "Discuss the 7 Cs of Effective Business Writing.",
+            hist: [
+                { y: "2023-24 Even", q: "Q4(c)", m: 10 },
+                { y: "2023-24 Odd", q: "Q3(a)", m: 10 },
+                { y: "2024-25 Even", q: "Q2(a)(ii)", m: 5 }
+            ]
+        },
+        {
+            u: 2, q: "Technical Report: Definition, Importance, and Types.",
+            hist: [
+                { y: "2023-24 Even", q: "Q2(d)", m: 5 },
+                { y: "2023-24 Odd", q: "Q2(a)", m: 5 },
+                { y: "2024-25 Even", q: "Q2(c)", m: 10 }
+            ]
+        },
+        {
+            u: 2, q: "Thesis Writing: Structure, Importance, and Format.",
+            hist: [
+                { y: "2023-24 Odd", q: "Q4(b)", m: 10 },
+                { y: "2024-25 Even", q: "Q2(b)", m: 10 }
+            ]
+        },
+        {
+            u: 2, q: "Difference between Thesis Writing and Synopsis Writing.",
+            hist: [
+                { y: "2023-24 Even", q: "Q5(c)", m: 10 },
+                { y: "2023-24 Odd", q: "Q4(a)", m: 10 }
+            ]
+        },
+        {
+            u: 2, q: "Difference between Seminar Paper and Conference Paper.",
+            hist: [
+                { y: "2023-24 Even", q: "Q2(f)", m: 5 },
+                { y: "2023-24 Odd", q: "Q5(b)", m: 10 }
+            ]
+        },
+
+        // === UNIT 3 ===
+        {
+            u: 3, q: "Audience Analysis: Process, Relevance, and Retaining Interest.",
+            hist: [
+                { y: "2023-24 Even", q: "Q3(a)", m: 10 },
+                { y: "2023-24 Odd", q: "Q3(c)", m: 10 },
+                { y: "2024-25 Even", q: "Q3(a)(ii)", m: 5 }
+            ]
+        },
+        {
+            u: 3, q: "Interpersonal Communication: Strategies and Barriers.",
+            hist: [
+                { y: "2023-24 Even", q: "Q5(a)", m: 10 },
+                { y: "2023-24 Odd", q: "Q2(e)", m: 5 },
+                { y: "2024-25 Even", q: "Q3(c)", m: 10 }
+            ]
+        },
+        {
+            u: 3, q: "Public Speaking: Tips to improve and Stage Fear (overcoming techniques).",
+            hist: [
+                { y: "2023-24 Even", q: "Q3(c), Q4(a)", m: "10+10" },
+                { y: "2024-25 Even", q: "Q3(a)(i)", m: 5 }
+            ]
+        },
+        {
+            u: 3, q: "Modes of Presentation & Role of Humor.",
+            hist: [
+                { y: "2023-24 Even", q: "Q2(c)", m: 5 },
+                { y: "2023-24 Odd", q: "Q2(b)", m: 5 },
+                { y: "2024-25 Even", q: "Q3(b)", m: 10 }
+            ]
+        },
+        {
+            u: 3, q: "Focusing points of Presentation Skills / Audience Participation.",
+            hist: [
+                { y: "2023-24 Even", q: "Q1(f)", m: 5 },
+                { y: "2023-24 Odd", q: "Q4(c)", m: 10 }
+            ]
+        },
+
+        // === UNIT 4 ===
+        {
+            u: 4, q: "Group Discussion: Objective, Do's and Don'ts.",
+            hist: [
+                { y: "2023-24 Odd", q: "Q1(e)", m: 5 },
+                { y: "2024-25 Even", q: "Q4(a)(ii)", m: 5 }
+            ]
+        },
+        {
+            u: 4, q: "Critical Thinking, Cohesive Writing, and Argumentation (Analysis & Emphasis).",
+            hist: [
+                { y: "2023-24 Even", q: "Q1(c)", m: 5 },
+                { y: "2024-25 Even", q: "Q4(a)(i)", m: 5, note: "Argumentation" },
+                { y: "2024-25 Even", q: "Q4(b)", m: 10, note: "Crit Thinking & Cohesion" }
+            ]
+        },
+        {
+            u: 4, q: "Interview Skills and Types of Interviews.",
+            hist: [
+                { y: "2023-24 Even", q: "Q2(b)", m: 5 },
+                { y: "2023-24 Odd", q: "Q1(c)", m: 5 }
+            ]
+        },
+        {
+            u: 4, q: "Exposition, Narration, Description, and Nuances.",
+            hist: [
+                { y: "2023-24 Odd", q: "Q1(f)", m: 5 },
+                { y: "2024-25 Even", q: "Q4(c)", m: 10 }
+            ]
+        },
+
+        // === UNIT 5 ===
+        {
+            u: 5, q: "Kinesics (Non-verbal): Definition, Features, and Body Language.",
+            hist: [
+                { y: "2023-24 Even", q: "Q1(a)", m: 5 },
+                { y: "2023-24 Even", q: "Q2(e)", m: 5 },
+                { y: "2023-24 Odd", q: "Q5(a)", m: 10 },
+                { y: "2024-25 Even", q: "Q5(a)(i)", m: 5 }
+            ]
+        },
+        {
+            u: 5, q: "Voice Dynamics: Pitch, Intonation, Rhythm, and Voice Modulation.",
+            hist: [
+                { y: "2023-24 Odd", q: "Q2(c)", m: 5 },
+                { y: "2024-25 Even", q: "Q5(a)(ii)", m: 5 },
+                { y: "2024-25 Even", q: "Q5(b)", m: 10 }
+            ]
+        },
+        {
+            u: 5, q: "Articulation, Pronunciation, Vowel and Consonant Sounds.",
+            hist: [
+                { y: "2023-24 Odd", q: "Q2(f)", m: 5 },
+                { y: "2024-25 Even", q: "Q5(c)", m: 10 }
+            ]
+        }
+    ];
+
+    const predictions = [
+        { u: 1, q: "Barriers to Communication (Physical, Semantic, Psychological)", r: "Appeared 100% (3/3) times. Highly likely." },
+        { u: 2, q: "7 Cs of Effective Business Writing", r: "Appeared 100% (3/3) times. Core syllabus topic." },
+        { u: 3, q: "Audience Analysis & Strategies to Retain Interest", r: "Consistently asked (10 marks usually)." },
+        { u: 5, q: "Kinesics & Body Language Features", r: "Appeared 4 times across 3 papers." },
+        { u: 2, q: "Technical Research Paper vs Report Writing", r: "Both topics appear in every paper in some form." },
+        { u: 5, q: "Voice Dynamics (Pitch/Intonation/Modulation)", r: "Trending topic in recent 2024-25 paper." }
+    ];
+
+    const contentDiv = document.getElementById('content');
+    const btns = document.querySelectorAll('.nav-btn');
+
+    function render(filter) {
+        // Active Button State
+        btns.forEach(b => b.classList.remove('active'));
+        event.target.classList.add('active');
+
+        contentDiv.innerHTML = '';
+        let data = [];
+        let sectionTitle = "";
+
+        if (filter === 'all') {
+            sectionTitle = "All Questions (Unit Wise)";
+            // Add headers for units inside the loop
+            for(let i=1; i<=5; i++) {
+                const uData = db.filter(x => x.u === i);
+                addSectionHeader(`Unit ${i}`);
+                uData.forEach(item => contentDiv.appendChild(createCard(item)));
+            }
+            return;
+        } 
+        else if (filter === 'hot') {
+            sectionTitle = "🔥 Most Repeated Questions";
+            data = db.filter(x => x.hist.length >= 2).sort((a,b) => b.hist.length - a.hist.length);
+        }
+        else if (filter === 'predicted') {
+            sectionTitle = "🔮 AI Predicted for Next Exam";
+            addSectionHeader(sectionTitle);
+            predictions.forEach(p => contentDiv.appendChild(createPredictionCard(p)));
+            return;
+        }
+        else {
+            sectionTitle = `Unit ${filter} Questions`;
+            data = db.filter(x => x.u === filter);
+        }
+
+        addSectionHeader(sectionTitle);
+        data.forEach(item => contentDiv.appendChild(createCard(item)));
+    }
+
+    function addSectionHeader(title) {
+        const h = document.createElement('div');
+        h.className = 'section-title';
+        h.innerHTML = title;
+        contentDiv.appendChild(h);
+    }
+
+    function createCard(item) {
+        const el = document.createElement('div');
+        el.className = 'card';
+        
+        let badges = `<span class="badge badge-unit">Unit ${item.u}</span>`;
+        if (item.hist.length >= 2) badges += `<span class="badge badge-hot">Repeated ${item.hist.length}x</span>`;
+
+        let metaHtml = item.hist.map(h => `
+            <div class="meta-item">
+                <span>${h.y} <small>(${h.q})</small> ${h.note ? `<br><small style='color:#6366f1'>Focus: ${h.note}</small>` : ''}</span>
+                <span class="mark-pill">${h.m} Marks</span>
+            </div>
+        `).join('');
+
+        el.innerHTML = `
+            <div>
+                <div class="badges">${badges}</div>
+                <div class="question">${item.q}</div>
+            </div>
+            <div class="meta-list">${metaHtml}</div>
+        `;
+        return el;
+    }
+
+    function createPredictionCard(item) {
+        const el = document.createElement('div');
+        el.className = 'card';
+        el.style.borderColor = '#d8b4fe';
+        el.innerHTML = `
+            <div>
+                <div class="badges">
+                    <span class="badge badge-predict">Predicted</span>
+                    <span class="badge badge-unit">Unit ${item.u}</span>
+                </div>
+                <div class="question">${item.q}</div>
+            </div>
+            <div class="meta-list">
+                <div class="meta-item" style="color: var(--primary)">
+                    <strong>Reason:</strong> ${item.r}
+                </div>
+            </div>
+        `;
+        return el;
+    }
+
+    // Initial Load
+    render('all');
+
+</script>
+</body>
+</html>
