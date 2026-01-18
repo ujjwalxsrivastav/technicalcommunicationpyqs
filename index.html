@@ -420,7 +420,7 @@
             data = db.filter(x => x.hist.length >= 2).sort((a,b) => b.hist.length - a.hist.length);
         }
         else if (filter === 'predicted') {
-            sectionTitle = "🔮 AI Predicted for Next Exam";
+            sectionTitle = "🔮Predicted for Next Exam";
             addSectionHeader(sectionTitle);
             predictions.forEach(p => contentDiv.appendChild(createPredictionCard(p)));
             return;
